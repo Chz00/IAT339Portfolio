@@ -146,6 +146,152 @@ img {
     margin: 12px 0;
 }
 
+/* ---------- Figures (home page) ---------- */
+
+figure {
+    margin: 20px 0;
+}
+
+img.square {
+    max-width: 360px;
+}
+
+figcaption {
+    color: #9A98A0;
+    font-size: 14px;
+}
+
+/* ---------- Dropdowns: Education and Skills (home page) ---------- */
+
+details {
+    background-color: #1F1F26;
+    border-left: 4px solid #B3263A;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-bottom: 12px;
+}
+
+summary {
+    color: #E5647A;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+summary:hover {
+    color: #FFFFFF;
+}
+
+/* ---------- Project cards (home page) ---------- */
+
+.project-card {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    background-color: #1F1F26;
+    border-left: 4px solid #B3263A;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: inherit;
+}
+
+.project-card:hover {
+    text-decoration: none;
+    background-color: #25252D;
+}
+
+.project-card img {
+    margin: 0;
+}
+
+.project-card h3 {
+    margin-top: 0;
+}
+
+.project-card .more {
+    color: #E5647A;
+}
+
+@media (max-width: 600px) {
+    .project-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Everfade page ---------- */
+
+/* Quick facts row under the title */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    list-style: none;
+    padding: 0;
+}
+
+.stats strong {
+    color: #E5647A;
+}
+
+/* Two images side by side */
+.figure-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.figure-row figure {
+    margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+    .figure-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Lightbox (lightbox.js) ---------- */
+
+img.zoomable {
+    cursor: zoom-in;
+}
+
+/* The dark layer that covers the page. Hidden until an image is clicked. */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgba(10, 10, 12, 0.88);
+    padding: 30px;
+    cursor: zoom-out;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox figure {
+    margin: 0;
+    max-width: 1100px;
+    text-align: center;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 80vh;
+    margin: 0 auto 12px;
+}
+
+.lightbox figcaption {
+    color: #E6E4E1;
+    font-size: 16px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
 /* ---------- Table ---------- */
 
 table {
