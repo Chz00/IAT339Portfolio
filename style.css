@@ -14,14 +14,14 @@
 /* ---------- Page ---------- */
 @font-face {
   font-family: Futura;
-  src: url("../fonts/Futura\ Book\ font.ttf") format("truetype");
+  src: url("fonts/Futura%20Book%20font.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
   font-family: Futura-Bold;
-  src: url("../fonts/Futura Extra Black font.ttf") format("truetype");
+  src: url("fonts/Futura%20Extra%20Black%20font.ttf") format("truetype");
   font-weight: 700;
   font-style: bold;
 }
