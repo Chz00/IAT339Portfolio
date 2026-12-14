@@ -32,13 +32,19 @@ body {
     color: #E6E4E1;
     line-height: 1.6;
     margin: 0;
-    padding: 20px;
+    /* Slight side margins that grow a little on wider screens */
+    padding: 20px clamp(16px, 4vw, 64px);
 }
 
-/* Keep all content in one centred column */
+/* Content fills the screen width */
 header, main, footer {
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: none;
+}
+
+/* Stop single images from growing taller than the screen */
+main img {
+    max-height: 75vh;
+    width: auto;
 }
 
 /* ---------- Headings ---------- */
@@ -185,7 +191,7 @@ summary:hover {
 
 .project-card {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: minmax(240px, 400px) 1fr;
     gap: 20px;
     background-color: #1F1F26;
     border-left: 4px solid #B3263A;
@@ -233,6 +239,35 @@ summary:hover {
     color: #E5647A;
 }
 
+/* Production stages: text on the left, images on the right */
+.stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 32px;
+    align-items: start;
+    padding: 20px;
+}
+
+/* Every other stage flips so the page zig-zags */
+.stage:nth-of-type(even) .stage-text {
+    order: 2;
+}
+
+.stage-figs figure:first-child,
+.stage-figs .figure-row:first-child figure {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    .stage {
+        grid-template-columns: 1fr;
+    }
+
+    .stage:nth-of-type(even) .stage-text {
+        order: 0;
+    }
+}
+
 /* Two images side by side */
 .figure-row {
     display: grid;
@@ -248,6 +283,46 @@ summary:hover {
     .figure-row {
         grid-template-columns: 1fr;
     }
+}
+
+/* ---------- Data visualization page ---------- */
+
+/* A card that holds one chart */
+.chart-item {
+    background-color: #1F1F26;
+    border-left: 4px solid #B3263A;
+    border-radius: 5px;
+    padding: 10px 20px 20px;
+    margin-bottom: 20px;
+    overflow-x: auto; /* fixed-width charts scroll sideways on phones instead of breaking the page */
+}
+
+.chart-item h3 {
+    margin-top: 6px;
+}
+
+.chart-item p {
+    color: #9A98A0;
+}
+
+/* Hand-drawn SVG charts scale down to fit their card */
+.chart-item svg {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+}
+
+/* Charts sit two across when there is room, otherwise one per row */
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 720px), 1fr));
+    gap: 20px;
+}
+
+/* Explanation cards that walk through a piece of code */
+.code-walkthrough pre {
+    background-color: #16161A;
 }
 
 /* ---------- Lightbox (lightbox.js) ---------- */

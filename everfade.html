@@ -13,8 +13,8 @@
     <h1>Everfade</h1>
     <p>A group animation about a knight who must avenge his wife. Made in Maya for IAT343.</p>
     <nav>
-        <a href="home.html">&larr; Home</a>
-        <a href="index.html">Style Guide</a>
+        <a href="index.html">&larr; Home</a>
+        <a href="#analysis">Process Analysis</a>
         <a href="#overview">Overview</a>
         <a href="#inspiration">Inspiration</a>
         <a href="#production">Production</a>
@@ -35,6 +35,17 @@
         <img src="imgs/Everfade.webp" alt="Everfade title scene">
         <figcaption>Fully rendered scene of the main focal point with title for the project website. We never fully decided if Everfade was one word or two.</figcaption>
     </figure>
+
+    <section id="analysis">
+        <h2>Process analysis</h2>
+        <article>
+            <p><strong>The problem.</strong> Our team of five had one semester to make a 4.5 minute animation in Maya about a knight who avenges his murdered wife, while also keeping up with individual assignments. The story had to read clearly to an audience, and the production had to actually finish on time.</p>
+            <p><strong>Planning before modeling.</strong> I started with storyboards, setting myself a rule that every frame had to be explainable in one sentence. Inspired by J. Todd Anderson's quick, expressive boards, I drew only what each shot needed: blocking, expression and movement. This gave the team a shared plan before anyone opened Maya.</p>
+            <p><strong>Building the pieces.</strong> I sketched props and the wife character, pitched early versions, and redrew them once the group agreed on an art style. I then modeled the throne and church benches, did about 80% of the UV mapping, and rigged all three characters. The rigs went through many rounds of adjusting how the skin follows the skeleton, especially in the fingers, until the poses bent the way a body would.</p>
+            <p><strong>Iterating under pressure.</strong> As the deadline got closer, we had to cut scenes. The wife's scenes went first, so her finished design never reached the final render. To make time for rendering, which took about 40 minutes per 5 seconds, we split the scenes across up to seven lab computers at once.</p>
+            <p><strong>What I learned.</strong> The final film shipped, but the pacing feels rushed where scenes were cut. Next time I would lock the story length earlier and plan the render time from the start, so cuts happen in the storyboard rather than at the end. The project showed me that clear planning is what lets a character's story survive production.</p>
+        </article>
+    </section>
 
     <section id="overview">
         <h2>Project overview</h2>
@@ -74,98 +85,122 @@
     <section id="production">
         <h2>Production</h2>
 
-        <article>
-            <small>Stage 1</small>
-            <h3>Storyboarding</h3>
-            <p>For storyboarding, my main goal was to draw out each scene so that it can be explained in 1 sentence, shown in Figure 4, which helped keep intentionality in how I sketched so that I could convey as much information as possible in one frame without overcomplicating or crowding the shot.</p>
-            <p>I also had to make sure they flowed into one another without losing any context just like keyframes. This could be seen like panels in a comic or manga.</p>
-            <figure>
-                <img src="imgs/storyboard2.webp" alt="Figure 4: storyboard frames">
-                <figcaption>Fig 4. Some of my storyboard frames.</figcaption>
-            </figure>
-        </article>
-
-        <article>
-            <small>Stage 2</small>
-            <h3>Sketches</h3>
-            <p>This stage involved creating character designs and props for the animation after the scenes for the storyline were finalized. I was in charge of mainly the ideation of props like chairs, benches, the throne, as well as the wife character.</p>
-            <p>As can be seen in the top left of Figure 5, these were my initial sketches I pitched to the group and the enlarged one on the right was the finalized one after a core art style was decided on.</p>
-            <p>Unfortunately due to time constraints as mentioned before, a lot of the wife's scenes were cut and so the design of her did not make it to the final 3d rendering to save time.</p>
-            <figure>
-                <img src="imgs/sketches.webp" alt="Figure 5: wife and throne sketches">
-                <figcaption>Fig 5. Sketches of wife and thrones next to the finalized wife character on the right.</figcaption>
-            </figure>
-        </article>
-
-        <article>
-            <small>Stage 3</small>
-            <h3>3D modeling</h3>
-            <p>I was in charge of 3d modeling props for the scenes such can be seen in Figures 6 and 7 where I 3d modeled the throne and benches that would go into the church.</p>
-            <p>Due to these being geometric shapes and not characters they were relatively easy for the main body but once it got to the finer details and indents or holes it took more thought and precision.</p>
-            <div class="figure-row">
+        <article class="stage">
+            <div class="stage-text">
+                <small>Stage 1</small>
+                <h3>Storyboarding</h3>
+                <p>For storyboarding, my main goal was to draw out each scene so that it can be explained in 1 sentence, shown in Figure 4, which helped keep intentionality in how I sketched so that I could convey as much information as possible in one frame without overcomplicating or crowding the shot.</p>
+                <p>I also had to make sure they flowed into one another without losing any context just like keyframes. This could be seen like panels in a comic or manga.</p>
+            </div>
+            <div class="stage-figs">
                 <figure>
-                    <img src="imgs/throne.webp" alt="Figure 6: throne model">
-                    <figcaption>Fig 6. Views of the throne I modeled for the animation.</figcaption>
-                </figure>
-                <figure>
-                    <img src="imgs/bench.webp" alt="Figure 7: bench model">
-                    <figcaption>Fig 7. All views of the bench in the church I modeled.</figcaption>
+                    <img src="imgs/storyboard2.webp" alt="Figure 4: storyboard frames">
+                    <figcaption>Fig 4. Some of my storyboard frames.</figcaption>
                 </figure>
             </div>
         </article>
 
-        <article>
-            <small>Stage 4</small>
-            <h3>UV mapping</h3>
-            <p>In Figures 8 and 9, it can be seen that 3d models are always these grey smooth shapes. To add colours and textures to the objects, they need to be UV mapped. I was the one that primarily did about 80% of the UV mapping which is basically to take each side of a 3d model and slice it up into flat planes that can be exported onto a sheet like a pdf and drawn on and the program will place the colours and textures back onto that surface when imported back in.</p>
-            <p>This step is quite tedious and time consuming due to some objects being curved surfaces like Figure 8, or having multiple surfaces like Figure 9. I would finish then send them to my group mates to draw over, then they would send it back to me and I would apply them, then hide them to save computer processing power. I quite enjoyed doing this process so I took on the role of doing most of this step.</p>
-            <div class="figure-row">
+        <article class="stage">
+            <div class="stage-text">
+                <small>Stage 2</small>
+                <h3>Sketches</h3>
+                <p>This stage involved creating character designs and props for the animation after the scenes for the storyline were finalized. I was in charge of mainly the ideation of props like chairs, benches, the throne, as well as the wife character.</p>
+                <p>As can be seen in the top left of Figure 5, these were my initial sketches I pitched to the group and the enlarged one on the right was the finalized one after a core art style was decided on.</p>
+                <p>Unfortunately due to time constraints as mentioned before, a lot of the wife's scenes were cut and so the design of her did not make it to the final 3d rendering to save time.</p>
+            </div>
+            <div class="stage-figs">
                 <figure>
-                    <img src="imgs/UV1.webp" alt="Figure 8: chestplate UV map">
-                    <figcaption>Fig 8. Chestplate on main character UV mapped out.</figcaption>
-                </figure>
-                <figure>
-                    <img src="imgs/UV2.webp" alt="Figure 9: church top UV map">
-                    <figcaption>Fig 9. Top part of the church UV mapped out.</figcaption>
+                    <img src="imgs/sketches.webp" alt="Figure 5: wife and throne sketches">
+                    <figcaption>Fig 5. Sketches of wife and thrones next to the finalized wife character on the right.</figcaption>
                 </figure>
             </div>
         </article>
 
-        <article>
-            <small>Stage 5</small>
-            <h3>Rigging</h3>
-            <p>3d modeled characters are just a bunch of shapes morphed into the shape of a human. They don't have any structure, which is where rigging comes in. I rigged all three characters as can be seen in Figure 10 which is to position and lock a poseable skeleton inside each character so that they can be posed and used for animation.</p>
-            <p>In Figure 11, locking certain parts of the "skin" to that skeleton allows the "skin" to bend or morph in the way a human would which requires a lot of adjusting. I was also solely in charge of this part due to it being tedious especially for the fingers but I quite liked doing it shown in Figure 12.</p>
-            <figure>
-                <img src="imgs/rig1.webp" alt="Figure 10: all 3 rigged characters">
-                <figcaption>Fig 10. All 3 rigged characters side-by-side.</figcaption>
-            </figure>
-            <div class="figure-row">
-                <figure>
-                    <img src="imgs/rig2.webp" alt="Figure 11: skeleton and skin">
-                    <figcaption>Fig 11. Skeleton and skin.</figcaption>
-                </figure>
-                <figure>
-                    <img src="imgs/rig3.webp" alt="Figure 12: skeleton and fingers">
-                    <figcaption>Fig 12. Skeleton and fingers.</figcaption>
-                </figure>
+        <article class="stage">
+            <div class="stage-text">
+                <small>Stage 3</small>
+                <h3>3D modeling</h3>
+                <p>I was in charge of 3d modeling props for the scenes such can be seen in Figures 6 and 7 where I 3d modeled the throne and benches that would go into the church.</p>
+                <p>Due to these being geometric shapes and not characters they were relatively easy for the main body but once it got to the finer details and indents or holes it took more thought and precision.</p>
+            </div>
+            <div class="stage-figs">
+                <div class="figure-row">
+                    <figure>
+                        <img src="imgs/throne.webp" alt="Figure 6: throne model">
+                        <figcaption>Fig 6. Views of the throne I modeled for the animation.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="imgs/bench.webp" alt="Figure 7: bench model">
+                        <figcaption>Fig 7. All views of the bench in the church I modeled.</figcaption>
+                    </figure>
+                </div>
             </div>
         </article>
 
-        <article>
-            <small>Stage 6</small>
-            <h3>Animating</h3>
-            <p>The most time consuming part is the animation. With all the preparation work finished, finally comes the stage to start creating the scenes that would be in the final animation. Seen in the bottom of Figure 13, each red line is a keyframe which is the exact positioning of the character with the gaps being what the computer fills in with the most efficient and fast path to get between each position.</p>
-            <p>Posing, as can be seen in Figure 14, requires a lot of rotation and manipulation of the character's position to get exactly the body movement wanted. A fact that is also looked over is that the camera that the viewer will look through also needs to be animated so that the desired angle, zoom, speed, and transition is achieved and that took a lot of planning and tweaking.</p>
-            <p>This stage alone took days of work in the school computer lab, each member on a different computer animating a different scene for 8 hours straight.</p>
-            <figure>
-                <img src="imgs/animating.webp" alt="Figure 13: animated scene with keyframes">
-                <figcaption>Fig 13. An animated scene with the red frames visible.</figcaption>
-            </figure>
-            <figure>
-                <img src="imgs/animating2.webp" alt="Figure 14: rotating the shoulder">
-                <figcaption>Fig 14. Rotating the shoulder to move the entire arm.</figcaption>
-            </figure>
+        <article class="stage">
+            <div class="stage-text">
+                <small>Stage 4</small>
+                <h3>UV mapping</h3>
+                <p>In Figures 8 and 9, it can be seen that 3d models are always these grey smooth shapes. To add colours and textures to the objects, they need to be UV mapped. I was the one that primarily did about 80% of the UV mapping which is basically to take each side of a 3d model and slice it up into flat planes that can be exported onto a sheet like a pdf and drawn on and the program will place the colours and textures back onto that surface when imported back in.</p>
+                <p>This step is quite tedious and time consuming due to some objects being curved surfaces like Figure 8, or having multiple surfaces like Figure 9. I would finish then send them to my group mates to draw over, then they would send it back to me and I would apply them, then hide them to save computer processing power. I quite enjoyed doing this process so I took on the role of doing most of this step.</p>
+            </div>
+            <div class="stage-figs">
+                <div class="figure-row">
+                    <figure>
+                        <img src="imgs/UV1.webp" alt="Figure 8: chestplate UV map">
+                        <figcaption>Fig 8. Chestplate on main character UV mapped out.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="imgs/UV2.webp" alt="Figure 9: church top UV map">
+                        <figcaption>Fig 9. Top part of the church UV mapped out.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </article>
+
+        <article class="stage">
+            <div class="stage-text">
+                <small>Stage 5</small>
+                <h3>Rigging</h3>
+                <p>3d modeled characters are just a bunch of shapes morphed into the shape of a human. They don't have any structure, which is where rigging comes in. I rigged all three characters as can be seen in Figure 10 which is to position and lock a poseable skeleton inside each character so that they can be posed and used for animation.</p>
+                <p>In Figure 11, locking certain parts of the "skin" to that skeleton allows the "skin" to bend or morph in the way a human would which requires a lot of adjusting. I was also solely in charge of this part due to it being tedious especially for the fingers but I quite liked doing it shown in Figure 12.</p>
+            </div>
+            <div class="stage-figs">
+                <figure>
+                    <img src="imgs/rig1.webp" alt="Figure 10: all 3 rigged characters">
+                    <figcaption>Fig 10. All 3 rigged characters side-by-side.</figcaption>
+                </figure>
+                <div class="figure-row">
+                    <figure>
+                        <img src="imgs/rig2.webp" alt="Figure 11: skeleton and skin">
+                        <figcaption>Fig 11. Skeleton and skin.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="imgs/rig3.webp" alt="Figure 12: skeleton and fingers">
+                        <figcaption>Fig 12. Skeleton and fingers.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </article>
+
+        <article class="stage">
+            <div class="stage-text">
+                <small>Stage 6</small>
+                <h3>Animating</h3>
+                <p>The most time consuming part is the animation. With all the preparation work finished, finally comes the stage to start creating the scenes that would be in the final animation. Seen in the bottom of Figure 13, each red line is a keyframe which is the exact positioning of the character with the gaps being what the computer fills in with the most efficient and fast path to get between each position.</p>
+                <p>Posing, as can be seen in Figure 14, requires a lot of rotation and manipulation of the character's position to get exactly the body movement wanted. A fact that is also looked over is that the camera that the viewer will look through also needs to be animated so that the desired angle, zoom, speed, and transition is achieved and that took a lot of planning and tweaking.</p>
+                <p>This stage alone took days of work in the school computer lab, each member on a different computer animating a different scene for 8 hours straight.</p>
+            </div>
+            <div class="stage-figs">
+                <figure>
+                    <img src="imgs/animating.webp" alt="Figure 13: animated scene with keyframes">
+                    <figcaption>Fig 13. An animated scene with the red frames visible.</figcaption>
+                </figure>
+                <figure>
+                    <img src="imgs/animating2.webp" alt="Figure 14: rotating the shoulder">
+                    <figcaption>Fig 14. Rotating the shoulder to move the entire arm.</figcaption>
+                </figure>
+            </div>
         </article>
     </section>
 
@@ -186,7 +221,12 @@
 
 <footer>
     <p>Everfade by Ryan Chuang, K. Hoy, E. Sun, J. Lan, W. Zhang (2025). Interactive Arts and Technology, Simon Fraser University.</p>
-    <p><a href="home.html">&larr; Back to Home</a></p>
+    <nav aria-label="Footer">
+        <a href="index.html">&larr; Back to Home</a>
+        <a href="styleguide.html">Style guide</a>
+        <a href="citations.html">Citations</a>
+        <a href="https://github.com/Chz00/IAT339Portfolio">GitHub repository</a>
+    </nav>
 </footer>
 
 <script src="lightbox.js"></script>

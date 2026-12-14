@@ -1,11 +1,4 @@
-/*
-   Lightbox: click an image to see it enlarged with its caption.
-   Click anywhere, or press Escape, to close it.
-   The caption comes from the image's <figcaption> if it has one,
-   otherwise from its alt text.
-*/
 
-// Build the overlay once and add it to the page
 const overlay = document.createElement("div");
 overlay.className = "lightbox";
 overlay.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
@@ -25,13 +18,13 @@ function openLightbox(img) {
 
     lastClicked = img;
     overlay.classList.add("open");
-    document.body.style.overflow = "hidden"; // stop the page scrolling behind it
+    document.body.style.overflow = "hidden"; 
 }
 
 function closeLightbox() {
     overlay.classList.remove("open");
     document.body.style.overflow = "";
-    if (lastClicked) lastClicked.focus(); // return keyboard focus to the image
+    if (lastClicked) lastClicked.focus(); 
 }
 
 // Make every image clickable, except ones inside links (like the project cards)

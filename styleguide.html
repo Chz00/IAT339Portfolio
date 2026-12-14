@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Style guide for Ryan Chuang's portfolio: colours, type, components and layouts.">
+    <title>Style Guide | Ryan Chuang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Style Guide</h1>
+    <p>The colours, type, components and layouts used across Ryan Chuang's portfolio. Everything here is set in style.css.</p>
+    <nav>
+        <a href="index.html">&larr; Back to portfolio</a>
+        <a href="#colours">Colours</a>
+        <a href="#typography">Typography</a>
+        <a href="#links-buttons">Links and buttons</a>
+        <a href="#layout">Page layout</a>
+        <a href="#cards">Cards</a>
+        <a href="#dropdowns">Dropdowns</a>
+        <a href="#figures">Figures</a>
+        <a href="#stages">Process stages</a>
+        <a href="#charts">Charts</a>
+        <a href="#lightbox">Image lightbox</a>
+    </nav>
+</header>
+
+<main>
+
+    <section id="colours">
+        <h2>Colours</h2>
+        <p>A dark grey background with off-white text, and one red for emphasis. Red is used only for links, headings and borders.</p>
+        <table>
+            <tr>
+                <th>Sample</th>
+                <th>Name</th>
+                <th>Hex</th>
+                <th>Used for</th>
+            </tr>
+            <tr>
+                <td style="background-color: #16161A"></td>
+                <td>Background</td>
+                <td>#16161A</td>
+                <td>The page</td>
+            </tr>
+            <tr>
+                <td style="background-color: #1F1F26"></td>
+                <td>Card</td>
+                <td>#1F1F26</td>
+                <td>Cards, dropdowns, code blocks</td>
+            </tr>
+            <tr>
+                <td style="background-color: #25252D"></td>
+                <td>Card hover</td>
+                <td>#25252D</td>
+                <td>Project cards on hover, inline code</td>
+            </tr>
+            <tr>
+                <td style="background-color: #E6E4E1"></td>
+                <td>Text</td>
+                <td>#E6E4E1</td>
+                <td>Body text</td>
+            </tr>
+            <tr>
+                <td style="background-color: #9A98A0"></td>
+                <td>Muted text</td>
+                <td>#9A98A0</td>
+                <td>Captions and details</td>
+            </tr>
+            <tr>
+                <td style="background-color: #B3263A"></td>
+                <td>Dark red</td>
+                <td>#B3263A</td>
+                <td>Borders and buttons</td>
+            </tr>
+            <tr>
+                <td style="background-color: #E5647A"></td>
+                <td>Light red</td>
+                <td>#E5647A</td>
+                <td>Links and headings</td>
+            </tr>
+            <tr>
+                <td style="background-color: #6FA8DC"></td>
+                <td>Chart blue</td>
+                <td>#6FA8DC</td>
+                <td>Second series in charts only</td>
+            </tr>
+        </table>
+        <p>The light red is used for any red text because the dark red is too faint to read at small sizes on a dark background.</p>
+    </section>
+
+    <section id="typography">
+        <h2>Typography</h2>
+        <p>All text is Futura. Page titles are 40px in Futura Extra Black, section headings 28px, project titles 22px and body text 16px.</p>
+        <h3>Project title</h3>
+        <small>Details like the course and tools go here in muted text</small>
+        <p>Body text has a generous line height so paragraphs are easy to read. Use <strong>bold</strong> for key terms, <em>italics</em> for emphasis and <code>code</code> for anything technical.</p>
+        <ul>
+            <li>Lists use square bullets</li>
+            <li>Keep each item short</li>
+        </ul>
+    </section>
+
+    <section id="links-buttons">
+        <h2>Links and buttons</h2>
+        <p>Links are light red and get an underline on hover. Here is an <a href="#links-buttons">example link</a>. Links and buttons get a light red outline when reached with the keyboard.</p>
+        <button>Primary button</button>
+        <button disabled>Disabled button</button>
+<pre><code>&lt;a href="index.html"&gt;example link&lt;/a&gt;
+&lt;button&gt;Primary button&lt;/button&gt;
+&lt;button disabled&gt;Disabled button&lt;/button&gt;</code></pre>
+    </section>
+
+    <section id="layout">
+        <h2>Page layout</h2>
+        <p>Every page uses the same three parts: a <code>header</code> with the page title, a one-line description and a <code>nav</code> of links; a <code>main</code> split into <code>section</code>s, each starting with an <code>h2</code>; and a <code>footer</code> linking to the style guide, citations and GitHub repository.</p>
+        <p>Content fills the width of the screen with small side margins. The margin is 4% of the screen width, never less than 16px or more than 64px. Images are never taller than 75% of the screen. Layouts with columns stack into one column on narrow screens.</p>
+<pre><code>&lt;header&gt;
+    &lt;h1&gt;Page title&lt;/h1&gt;
+    &lt;p&gt;One-line description&lt;/p&gt;
+    &lt;nav&gt;&lt;a href="#section"&gt;Section&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+    &lt;section id="section"&gt;&lt;h2&gt;Section&lt;/h2&gt; ... &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+    &lt;nav aria-label="Footer"&gt;
+        &lt;a href="styleguide.html"&gt;Style guide&lt;/a&gt;
+        &lt;a href="citations.html"&gt;Citations&lt;/a&gt;
+        &lt;a href="https://github.com/Chz00/IAT339Portfolio"&gt;GitHub repository&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+    </section>
+
+    <section id="cards">
+        <h2>Cards</h2>
+        <h3>Text card</h3>
+        <p>An <code>article</code> is a dark card with a red left border. It holds blocks of text like the bio or a process analysis.</p>
+        <article>
+            <p>This is a text card. It keeps longer writing visually grouped and separate from the page background.</p>
+        </article>
+<pre><code>&lt;article&gt;
+    &lt;p&gt;Text goes here.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+
+        <h3>Project card</h3>
+        <p>A project card is one big link: an image on the left and the title, details and summary on the right. It lightens on hover. On narrow screens the image moves above the text.</p>
+        <a class="project-card" href="everfade.html">
+            <img src="imgs/Everfade.webp" alt="Everfade title scene">
+            <div>
+                <h3>Project title</h3>
+                <small>Course, team and tools</small>
+                <p>A one or two sentence summary of the project.</p>
+                <span class="more">See the full process</span>
+            </div>
+        </a>
+<pre><code>&lt;a class="project-card" href="project.html"&gt;
+    &lt;img src="imgs/project.webp" alt="Describe the image"&gt;
+    &lt;div&gt;
+        &lt;h3&gt;Project title&lt;/h3&gt;
+        &lt;small&gt;Course, team and tools&lt;/small&gt;
+        &lt;p&gt;Summary.&lt;/p&gt;
+        &lt;span class="more"&gt;See the full process&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/a&gt;</code></pre>
+
+        <h3>Quick facts</h3>
+        <p>A row of short facts at the top of a project page. It wraps onto more lines when space runs out.</p>
+        <ul class="stats">
+            <li><strong>Team:</strong> 5 people</li>
+            <li><strong>Tool:</strong> Maya</li>
+            <li><strong>Runtime:</strong> about 4.5 minutes</li>
+        </ul>
+<pre><code>&lt;ul class="stats"&gt;
+    &lt;li&gt;&lt;strong&gt;Team:&lt;/strong&gt; 5 people&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </section>
+
+    <section id="dropdowns">
+        <h2>Dropdowns</h2>
+        <p>Secondary information, like education and skills, is hidden in a dropdown so it doesn't push the projects down. These use the browser's built-in <code>details</code> element, so they work with the keyboard and need no JavaScript.</p>
+        <details>
+            <summary>Dropdown title</summary>
+            <p>Hidden content appears here when opened.</p>
+        </details>
+<pre><code>&lt;details&gt;
+    &lt;summary&gt;Dropdown title&lt;/summary&gt;
+    &lt;p&gt;Hidden content.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+    </section>
+
+    <section id="figures">
+        <h2>Figures</h2>
+        <h3>Image with caption</h3>
+        <p>Every image sits in a <code>figure</code> with a muted <code>figcaption</code> underneath that explains what it shows.</p>
+        <figure>
+            <img src="imgs/throne.webp" alt="Throne model views">
+            <figcaption>Fig 1. A caption explains what the image shows.</figcaption>
+        </figure>
+<pre><code>&lt;figure&gt;
+    &lt;img src="imgs/image.webp" alt="Describe the image"&gt;
+    &lt;figcaption&gt;Fig 1. Caption.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+        <h3>Images side by side</h3>
+        <p>Two related images, like a before and after, sit side by side. They stack on screens narrower than 600px.</p>
+        <div class="figure-row">
+            <figure>
+                <img src="imgs/UV1.webp" alt="Chestplate UV map">
+                <figcaption>Fig 2. Left image.</figcaption>
+            </figure>
+            <figure>
+                <img src="imgs/UV2.webp" alt="Church top UV map">
+                <figcaption>Fig 3. Right image.</figcaption>
+            </figure>
+        </div>
+<pre><code>&lt;div class="figure-row"&gt;
+    &lt;figure&gt; ... &lt;/figure&gt;
+    &lt;figure&gt; ... &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section id="stages">
+        <h2>Process stages</h2>
+        <p>Each step of a process analysis is a card with the text on the left and its images on the right. On a project page, every other stage flips sides so the page zig-zags. Below 900px the images move under the text.</p>
+        <article class="stage">
+            <div class="stage-text">
+                <small>Stage 1</small>
+                <h3>Stage title</h3>
+                <p>What I did in this stage, why, and what changed as a result.</p>
+            </div>
+            <div class="stage-figs">
+                <figure>
+                    <img src="imgs/rig1.webp" alt="Three rigged characters">
+                    <figcaption>Fig 4. An image from this stage.</figcaption>
+                </figure>
+            </div>
+        </article>
+<pre><code>&lt;article class="stage"&gt;
+    &lt;div class="stage-text"&gt;
+        &lt;small&gt;Stage 1&lt;/small&gt;
+        &lt;h3&gt;Stage title&lt;/h3&gt;
+        &lt;p&gt;Text.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="stage-figs"&gt;
+        &lt;figure&gt; ... &lt;/figure&gt;
+    &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+    </section>
+
+    <section id="charts">
+        <h2>Charts and code walkthroughs</h2>
+        <h3>Chart card</h3>
+        <p>Each chart sits in its own card with a question as its title and a one-line description in muted text. Charts use the light red first and the chart blue for a second series, on the card colour, so they match the rest of the site. Cards sit two across when there is room. On phones, a chart wider than the screen scrolls sideways inside its card.</p>
+        <div class="chart-item">
+            <h3>A question the chart answers?</h3>
+            <p>One line on what the chart shows.</p>
+            <svg viewBox="0 0 300 120" role="img" aria-label="Example chart with three bars">
+                <rect x="20" y="40" width="60" height="70" fill="#E5647A"></rect>
+                <rect x="120" y="20" width="60" height="90" fill="#6FA8DC"></rect>
+                <rect x="220" y="60" width="60" height="50" fill="#E5647A"></rect>
+            </svg>
+        </div>
+<pre><code>&lt;div class="chart-grid"&gt;
+    &lt;div class="chart-item"&gt;
+        &lt;h3&gt;A question the chart answers?&lt;/h3&gt;
+        &lt;p&gt;One line on what it shows.&lt;/p&gt;
+        &lt;div id="view"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+        <h3>Code walkthrough</h3>
+        <p>Code is never shown on its own. It goes in a card with a sentence before it saying what it does, and a list after it explaining the key decisions.</p>
+        <article class="code-walkthrough">
+            <p>What this code does, in one sentence.</p>
+<pre><code>const example = "short excerpt, not the whole file";</code></pre>
+            <ul>
+                <li><strong>Key idea.</strong> Why it is written this way.</li>
+            </ul>
+        </article>
+    </section>
+
+    <section id="lightbox">
+        <h2>Image lightbox</h2>
+        <p>Clicking any image in the page content (or tabbing to it and pressing Enter) shows it enlarged over a darkened page, with its caption underneath. Click anywhere or press Escape to close it. Try it on the images above. Images inside links, like the project card, are left alone.</p>
+        <p>To use it on a page, load the script at the end of the <code>body</code>:</p>
+<pre><code>&lt;script src="lightbox.js"&gt;&lt;/script&gt;</code></pre>
+    </section>
+
+</main>
+
+<footer>
+    <p>Style guide for Ryan Chuang's IAT339 portfolio.</p>
+    <nav aria-label="Footer">
+        <a href="index.html">&larr; Back to portfolio</a>
+        <a href="citations.html">Citations</a>
+        <a href="https://github.com/Chz00/IAT339Portfolio">GitHub repository</a>
+    </nav>
+</footer>
+
+<script src="lightbox.js"></script>
+</body>
+</html>

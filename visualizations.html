@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Data visualization as visual storytelling: charts coded with SVG and Vega-Lite for IAT355 at Simon Fraser University.">
+    <title>Data Visualization | Ryan Chuang</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite-api@5.6.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Data Visualization</h1>
+    <p>Turning 16,598 video games into charts that each tell one clear story. Coded from scratch with SVG and Vega-Lite for IAT355.</p>
+    <nav>
+        <a href="index.html">&larr; Home</a>
+        <a href="#analysis">Process Analysis</a>
+        <a href="#svg">Part 1: SVG</a>
+        <a href="#vegalite">Part 2: Vega-Lite</a>
+        <a href="#own-questions">My Own Questions</a>
+        <a href="#learned">What I Learned</a>
+    </nav>
+</header>
+
+<main>
+
+    <ul class="stats">
+        <li><strong>Course:</strong> IAT355: Data Visualization, Simon Fraser University</li>
+        <li><strong>Tools:</strong> JavaScript, SVG, D3, Vega-Lite</li>
+        <li><strong>Data:</strong> Video Game Sales dataset, 16,598 games</li>
+    </ul>
+
+    <section id="analysis">
+        <h2>Process analysis</h2>
+        <article>
+            <p><strong>The problem.</strong> A spreadsheet of 16,598 video games holds plenty of stories, but nobody can read them from rows of numbers. The task was to find questions worth asking and design charts that answer each one at a glance.</p>
+            <p><strong>One question per chart.</strong> I gave every chart the same rule: it starts as a single question, like "which platform sells the most Action games?", and it shows only what that question needs. Anything else is a distraction. The question also decides the chart type: bars compare totals, lines show change over time, stacked charts show how a whole is split, and a scatter plot compares two measures at once.</p>
+            <p><strong>Learning the shapes first.</strong> Before using a library, I drew charts by hand in raw SVG. Placing every bar and label by coordinates showed me what a chart actually is: shapes on a grid, sized by data. It was slow, and hard-coding the positions made changes painful, but it made every later decision deliberate.</p>
+            <p><strong>Iterating with Vega-Lite.</strong> Next, I switched to Vega-Lite, which describes a chart as data, transformations and encodings. That let me filter, group and reshape the data and try several versions of a chart in minutes, including extra steps like sorting platforms by manufacturer.</p>
+            <p><strong>Asking my own questions.</strong> The final part of the assignment had no set questions: we could ask the data anything we were curious about. That turned out to be the hardest part. A good question has to be interesting, answerable with the columns available, and clear enough that one chart can show the answer. I asked two things I had wondered about as a player: whether handheld consoles were winning or losing ground, and whether Japan and North America really play different genres.</p>
+        </article>
+    </section>
+
+    <section id="svg">
+        <h2>Part 1: Charts drawn with SVG</h2>
+
+        <div class="chart-item">
+            <h3>Pok&eacute;mon card sales, 2015 to 2024</h3>
+            <p>A bar chart drawn shape by shape from an array of yearly values.</p>
+            <svg id="chart" viewBox="0 0 900 400" role="img" aria-label="Bar chart of Pok&eacute;mon card sales from 2015 to 2024, rising from 1500 million in 2015 to 10500 million in 2024"></svg>
+        </div>
+
+        <article class="code-walkthrough">
+            <h3>How the bar chart works</h3>
+            <p>The data is a plain list of years and values. A loop visits each one and turns it into a bar, so adding a year to the list adds a bar to the chart with no other changes.</p>
+<pre><code>const maxValue = Math.max(...salesData.map(d =&gt; d.value));
+
+for (let i = 0; i &lt; salesData.length; i++) {
+    const data = salesData[i];
+
+    const barHeight = (data.value / maxValue) * maxHeight;
+    const x = 50 + (i * spacing);
+    const y = 350 - barHeight;
+
+    const rect = document.createElementNS(SVG_NS, "rect");
+    rect.setAttribute("x", x);
+    rect.setAttribute("y", y);
+    ...
+}</code></pre>
+            <ul>
+                <li><strong>Scaling.</strong> Each value is divided by the largest value, which turns it into a fraction from 0 to 1. That fraction is then multiplied by the tallest bar allowed (300px), so the biggest year always fills the chart and the rest are in proportion. My first version typed the largest value (10500) in by hand. Working it out with <code>Math.max</code> means the chart still scales correctly if the data changes.</li>
+                <li><strong>Flipping the y-axis.</strong> SVG measures <code>y</code> from the top of the screen down, but bars grow up from the bottom. So each bar starts at the baseline (350) minus its own height.</li>
+                <li><strong>Spacing.</strong> Each bar's <code>x</code> position is its place in the list times 80px, which gives even gaps without measuring anything.</li>
+                <li><strong>Labels.</strong> The year and value labels are created in the same loop and centred on the bar with <code>text-anchor="middle"</code>. Because every bar has its value written above it, the chart can be read without any interaction. My first version also changed a bar's colour on hover, but the labels already gave that information, so I removed it.</li>
+                <li><strong>Baseline.</strong> One SVG <code>line</code> runs along the bottom to ground the bars. A left axis isn't needed because every bar is labelled with its value. The line is drawn after the bars so it sits on top of their bottom edges, and its length is worked out from the number of bars, so it still fits if a year is added.</li>
+            </ul>
+        </article>
+
+        <div class="chart-item">
+            <h3>Tree</h3>
+            <p>A warm-up drawn only with SVG rectangles and circles.</p>
+            <svg id="tree" viewBox="0 0 900 400" role="img" aria-label="A tree drawn with a rectangle trunk, overlapping circles for leaves, and a row of grass"></svg>
+        </div>
+
+        <article class="code-walkthrough">
+            <h3>How the tree works</h3>
+            <p>The tree is a trunk, four overlapping circles for leaves, a strip of ground and a row of grass. My first version repeated the same five lines (create the shape, set each attribute, add it to the page) for every part. I moved those steps into one small helper, so each part of the tree now takes one readable line:</p>
+<pre><code>function addShape(type, attributes) {
+    const shape = document.createElementNS(SVG_NS, type);
+    for (const name in attributes) {
+        shape.setAttribute(name, attributes[name]);
+    }
+    treeSvg.appendChild(shape);
+}
+
+addShape("rect",   { x: 425, y: 200, width: 50, height: 150, fill: "#8B4513" }); // trunk
+addShape("circle", { cx: 450, cy: 150, r: 80, fill: "#228B22" });                // main leaves</code></pre>
+            <ul>
+                <li><strong>Drawing order matters.</strong> SVG paints shapes in the order they are added, so the trunk goes first and the leaves overlap it. It's the same as layering in a drawing program.</li>
+                <li><strong>Grass from a loop.</strong> The 15 blades of grass are one loop that steps 50px to the right each time, the same idea as spacing the bars.</li>
+                <li><strong>Why <code>createElementNS</code>?</strong> SVG shapes belong to a different "namespace" from normal HTML. Creating them with the plain <code>createElement</code> makes elements the browser won't draw.</li>
+            </ul>
+        </article>
+    </section>
+
+    <section id="vegalite">
+        <h2>Part 2: Charts made with Vega-Lite</h2>
+
+        <article class="code-walkthrough">
+            <h3>How the Vega-Lite charts work</h3>
+            <p>Instead of placing shapes, Vega-Lite lets me describe <em>what</em> a chart should show, and it works out the drawing. Every chart follows the same three steps. This is the first one:</p>
+<pre><code>const spec1 = vl.markBar()
+    .data(data)
+    .transform(
+        vl.filter("datum.Genre === 'Action'"),
+        vl.groupby("Platform").aggregate(vl.sum("Global_Sales").as("TotalSales"))
+    )
+    .encode(
+        vl.x().fieldN("Platform").sort("-y").title("Platform"),
+        vl.y().fieldQ("TotalSales").title("Action Game Sales (Millions)"),
+        vl.color().value(RED)
+    )
+    .width(600).height(400).toSpec();</code></pre>
+            <ul>
+                <li><strong>1. Mark:</strong> <code>markBar()</code> picks the kind of shape. Other charts use <code>markLine</code>, <code>markArea</code> or <code>markCircle</code> depending on the question.</li>
+                <li><strong>2. Transform:</strong> keep only the rows the question needs (<code>filter</code>), then group them and add them up (<code>groupby</code> and <code>sum</code>). Here, all Action games become one total per platform.</li>
+                <li><strong>3. Encode:</strong> connect the results to what you see. Platform goes on the x-axis, total sales on the y-axis, and <code>sort("-y")</code> orders the bars from biggest to smallest so the answer to the question comes first.</li>
+            </ul>
+            <p>Some questions needed extra steps:</p>
+            <ul>
+                <li><strong>Calculated fields.</strong> The Nintendo against PlayStation chart uses <code>calculate</code> to sort each platform into a manufacturer before grouping.</li>
+                <li><strong>Folding columns.</strong> The regional charts use <code>fold</code> to turn the separate North America, Europe and Japan sales columns into rows, so the regions can share one axis and one colour legend.</li>
+                <li><strong>Matching the site.</strong> Every chart is drawn with one shared dark theme (<code>darkTheme</code>) and the site's colours, so the charts look like part of this portfolio rather than pasted-in screenshots.</li>
+            </ul>
+<pre><code>async function renderChart(viewID, spec) {
+    await vegaEmbed(viewID, spec, { config: darkTheme, actions: false });
+}</code></pre>
+            <p><strong>Loading the data.</strong> The 16,598-row dataset is stored as text inside <code>data/vgsales.js</code> and read with D3's <code>csvParse</code>. Loading a <code>.csv</code> file directly is blocked when the site is opened from a folder rather than a web server, so this keeps the charts working either way.</p>
+        </article>
+
+        <h3>Global sales by genre and platform</h3>
+        <div class="chart-grid">
+            <div class="chart-item">
+                <h3>Which platform sells the most Action games?</h3>
+                <p>Total global sales of Action games on each platform, largest first.</p>
+                <div id="view"></div>
+            </div>
+            <div class="chart-item">
+                <h3>How do RPG sales on Nintendo platforms compare to PlayStation?</h3>
+                <p>Role-playing game sales for the two giants of console gaming.</p>
+                <div id="view2"></div>
+            </div>
+        </div>
+
+        <h3>Sales over time by genre</h3>
+        <div class="chart-grid">
+            <div class="chart-item">
+                <h3>Has the Strategy genre held steady or declined?</h3>
+                <p>Global Strategy game sales per year, up to 2016.</p>
+                <div id="view3"></div>
+            </div>
+            <div class="chart-item">
+                <h3>Has the Shooter genre held steady or declined?</h3>
+                <p>Global Shooter game sales per year, up to 2016.</p>
+                <div id="view4"></div>
+            </div>
+        </div>
+
+        <h3>Regional sales by platform</h3>
+        <div class="chart-grid">
+            <div class="chart-item">
+                <h3>How do Xbox sales in Europe compare to North America?</h3>
+                <p>The Xbox family of consoles in its two main Western markets.</p>
+                <div id="view5"></div>
+            </div>
+            <div class="chart-item">
+                <h3>Which platform has the most balanced sales across regions?</h3>
+                <p>Each platform's sales split by region, as a share of its total.</p>
+                <div id="view6"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="own-questions">
+        <h2>Asking my own questions</h2>
+        <p>For the last part of the assignment there were no set questions, so I chose two of my own, things I had wondered about as a player. Each one stands on its own.</p>
+        <div class="chart-grid">
+            <div class="chart-item">
+                <h3>How popular are handheld consoles compared to home consoles?</h3>
+                <p>Handheld and home console share of global sales each year, up to 2016.</p>
+                <div id="view7"></div>
+            </div>
+            <div class="chart-item">
+                <h3>How do genre preferences differ between North America and Japan?</h3>
+                <p>Each dot is a genre, placed by its total sales in North America (across) and Japan (up). Hover over a dot for its numbers.</p>
+                <div id="view8"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="learned">
+        <h2>What I learned</h2>
+        <article>
+            <p><strong>A chart is a set of decisions.</strong> Drawing bars by hand in SVG showed me that nothing in a chart is automatic. Every position, size, colour and label is a choice, and each one either helps the viewer read the data or gets in their way.</p>
+            <p><strong>Let the data drive the drawing.</strong> My first bar chart had the largest value typed in by hand, so it would have broken as soon as the data changed. Working values out from the data itself, and later describing charts declaratively in Vega-Lite, made the charts sturdier and much faster to change.</p>
+            <p><strong>Most of the work happens before anything is drawn.</strong> Filtering, grouping, labelling platforms by manufacturer and folding regional columns took more thought than picking a mark. A chart can only answer a question once the data has been shaped to match it.</p>
+            <p><strong>Choosing the question is a skill.</strong> When the questions were set for me, the work was mostly technical. When I had to come up with my own, I had to check first that the data could actually answer them, and narrow broad curiosity down to something one chart could show.</p>
+            <p><strong>What I would change.</strong> The dataset stops around 2016, so the trends end there. I would also give each chart a title that states its takeaway, not just its question, and add filters so viewers could explore the data themselves.</p>
+        </article>
+    </section>
+
+</main>
+
+<footer>
+    <p>Made by Ryan Chuang for IAT355: Data Visualization, Interactive Arts and Technology, Simon Fraser University. Data: Video Game Sales dataset, Kaggle.</p>
+    <nav aria-label="Footer">
+        <a href="index.html">&larr; Back to Home</a>
+        <a href="styleguide.html">Style guide</a>
+        <a href="citations.html">Citations</a>
+        <a href="https://github.com/Chz00/IAT339Portfolio">GitHub repository</a>
+    </nav>
+</footer>
+
+<script src="data/vgsales.js"></script>
+<script src="js/svg-charts.js"></script>
+<script src="js/vegalite-charts.js"></script>
+<script src="lightbox.js"></script>
+</body>
+</html>
