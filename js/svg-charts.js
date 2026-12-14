@@ -57,7 +57,7 @@ for (let i = 0; i < salesData.length; i++) {
     svg.appendChild(valueText);
 }
 
-// Axis lines: drawn after the bars so they sit on top of the bars' bottom edges
+// Baseline: drawn after the bars so it sits on top of the bars' bottom edges
 const baseline = 350;
 const axisLeft = 40;
 const axisRight = 50 + (salesData.length - 1) * spacing + barWidth + 10;

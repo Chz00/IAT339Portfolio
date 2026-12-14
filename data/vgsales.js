@@ -1,5 +1,7 @@
 /*
-   Video Game Sales dataset (GregorySmith, Kaggle), trimmed to the columns the charts use.
+   Video Game Sales dataset by Gregory Smith (Kaggle user gregorut), scraped from vgchartz.com.
+   https://www.kaggle.com/datasets/gregorut/videogamesales
+   Trimmed to the columns the charts use.
    It is stored as text inside a JavaScript file rather than as a .csv, because browsers block
    loading a .csv with fetch when the site is opened straight from a folder (file://).
 */

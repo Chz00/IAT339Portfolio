@@ -20,10 +20,10 @@
     <nav>
         <a href="index.html">&larr; Home</a>
         <a href="#analysis">Process Analysis</a>
+        <a href="#learned">What I Learned</a>
         <a href="#svg">Part 1: SVG</a>
         <a href="#vegalite">Part 2: Vega-Lite</a>
         <a href="#own-questions">My Own Questions</a>
-        <a href="#learned">What I Learned</a>
     </nav>
 </header>
 
@@ -43,6 +43,17 @@
             <p><strong>Learning the shapes first.</strong> Before using a library, I drew charts by hand in raw SVG. Placing every bar and label by coordinates showed me what a chart actually is: shapes on a grid, sized by data. It was slow, and hard-coding the positions made changes painful, but it made every later decision deliberate.</p>
             <p><strong>Iterating with Vega-Lite.</strong> Next, I switched to Vega-Lite, which describes a chart as data, transformations and encodings. That let me filter, group and reshape the data and try several versions of a chart in minutes, including extra steps like sorting platforms by manufacturer.</p>
             <p><strong>Asking my own questions.</strong> The final part of the assignment had no set questions: we could ask the data anything we were curious about. That turned out to be the hardest part. A good question has to be interesting, answerable with the columns available, and clear enough that one chart can show the answer. I asked two things I had wondered about as a player: whether handheld consoles were winning or losing ground, and whether Japan and North America really play different genres.</p>
+        </article>
+    </section>
+
+    <section id="learned">
+        <h2>What I learned</h2>
+        <article>
+            <p><strong>A chart is a set of decisions.</strong> Drawing bars by hand in SVG showed me that nothing in a chart is automatic. Every position, size, colour and label is a choice, and each one either helps the viewer read the data or gets in their way.</p>
+            <p><strong>Let the data drive the drawing.</strong> My first bar chart had the largest value typed in by hand, so it would have broken as soon as the data changed. Working values out from the data itself, and later describing charts declaratively in Vega-Lite, made the charts sturdier and much faster to change.</p>
+            <p><strong>Most of the work happens before anything is drawn.</strong> Filtering, grouping, labelling platforms by manufacturer and folding regional columns took more thought than picking a mark. A chart can only answer a question once the data has been shaped to match it.</p>
+            <p><strong>Choosing the question is a skill.</strong> When the questions were set for me, the work was mostly technical. When I had to come up with my own, I had to check first that the data could actually answer them, and narrow broad curiosity down to something one chart could show.</p>
+            <p><strong>What I would change.</strong> The dataset stops around 2016, so the trends end there. I would also give each chart a title that states its takeaway, not just its question, and add filters so viewers could explore the data themselves.</p>
         </article>
     </section>
 
@@ -201,17 +212,6 @@ addShape("circle", { cx: 450, cy: 150, r: 80, fill: "#228B22" });               
                 <div id="view8"></div>
             </div>
         </div>
-    </section>
-
-    <section id="learned">
-        <h2>What I learned</h2>
-        <article>
-            <p><strong>A chart is a set of decisions.</strong> Drawing bars by hand in SVG showed me that nothing in a chart is automatic. Every position, size, colour and label is a choice, and each one either helps the viewer read the data or gets in their way.</p>
-            <p><strong>Let the data drive the drawing.</strong> My first bar chart had the largest value typed in by hand, so it would have broken as soon as the data changed. Working values out from the data itself, and later describing charts declaratively in Vega-Lite, made the charts sturdier and much faster to change.</p>
-            <p><strong>Most of the work happens before anything is drawn.</strong> Filtering, grouping, labelling platforms by manufacturer and folding regional columns took more thought than picking a mark. A chart can only answer a question once the data has been shaped to match it.</p>
-            <p><strong>Choosing the question is a skill.</strong> When the questions were set for me, the work was mostly technical. When I had to come up with my own, I had to check first that the data could actually answer them, and narrow broad curiosity down to something one chart could show.</p>
-            <p><strong>What I would change.</strong> The dataset stops around 2016, so the trends end there. I would also give each chart a title that states its takeaway, not just its question, and add filters so viewers could explore the data themselves.</p>
-        </article>
     </section>
 
 </main>

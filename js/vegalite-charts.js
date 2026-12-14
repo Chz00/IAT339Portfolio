@@ -130,7 +130,7 @@ function init() {
         )
         .width(600).height(400).toSpec();
 
-    // Topic 4: Tell Us A Visual Story
+    // Topic 4: Asking My Own Questions
 
     // Vis 7: Handheld vs Home Evolution
     const spec7 = vl.markArea()
