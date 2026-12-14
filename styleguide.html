@@ -104,9 +104,72 @@
 
     <section id="typography">
         <h2>Typography</h2>
-        <p>All text is Futura. Page titles are 40px in Futura Extra Black, section headings 28px, project titles 22px and body text 16px.</p>
-        <h3>Project title</h3>
-        <small>Details like the course and tools go here in muted text</small>
+        <p>All text is Futura. Each sample below uses the real element, so it picks up the same styles as the rest of the site.</p>
+        <table class="type-scale">
+            <tr>
+                <th>Sample</th>
+                <th>Element</th>
+                <th>Used for</th>
+                <th>Size</th>
+                <th>Font</th>
+            </tr>
+            <tr>
+                <td><h1 aria-hidden="true">Page title</h1></td>
+                <td><code>h1</code></td>
+                <td>The title at the top of every page</td>
+                <td>40px</td>
+                <td>Futura Extra Black</td>
+            </tr>
+            <tr>
+                <td><header><p>Page description</p></header></td>
+                <td><code>header p</code></td>
+                <td>The one-line description under the page title</td>
+                <td>18px</td>
+                <td>Futura Book</td>
+            </tr>
+            <tr>
+                <td><h2 aria-hidden="true">Section heading</h2></td>
+                <td><code>h2</code></td>
+                <td>The start of each section</td>
+                <td>28px</td>
+                <td>Futura Book, bold</td>
+            </tr>
+            <tr>
+                <td><h3 aria-hidden="true">Project title</h3></td>
+                <td><code>h3</code></td>
+                <td>Project, card and chart titles</td>
+                <td>22px</td>
+                <td>Futura Book, bold</td>
+            </tr>
+            <tr>
+                <td><h4 aria-hidden="true">Stage title</h4></td>
+                <td><code>h4</code></td>
+                <td>Sub-headings inside a project</td>
+                <td>18px</td>
+                <td>Futura Book, bold</td>
+            </tr>
+            <tr>
+                <td><p>Body text</p></td>
+                <td><code>p</code></td>
+                <td>Paragraphs and lists</td>
+                <td>16px</td>
+                <td>Futura Book</td>
+            </tr>
+            <tr>
+                <td><small>Course, team and tools</small></td>
+                <td><code>small</code></td>
+                <td>Details and labels in muted text</td>
+                <td>14px</td>
+                <td>Futura Book</td>
+            </tr>
+            <tr>
+                <td><figure><figcaption>Image caption</figcaption></figure></td>
+                <td><code>figcaption</code></td>
+                <td>Captions under images</td>
+                <td>14px</td>
+                <td>Futura Book</td>
+            </tr>
+        </table>
         <p>Body text has a generous line height so paragraphs are easy to read. Use <strong>bold</strong> for key terms, <em>italics</em> for emphasis and <code>code</code> for anything technical.</p>
         <ul>
             <li>Lists use square bullets</li>
@@ -312,5 +375,6 @@
 </footer>
 
 <script src="lightbox.js"></script>
+
 </body>
 </html>

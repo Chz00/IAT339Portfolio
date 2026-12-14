@@ -384,6 +384,12 @@ th {
     background-color: #1F1F26;
 }
 
+/* Style guide type scale: samples use the real elements, minus their spacing */
+.type-scale td > *,
+.type-scale td > * > * {
+    margin: 0;
+}
+
 /* ---------- Button ---------- */
 
 button {
