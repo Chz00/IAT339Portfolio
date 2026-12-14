@@ -8,9 +8,7 @@
    #E6E4E1  main text
    #9A98A0  muted text
    #B3263A  dark red (borders and button)
-   #D14059  button hover
    #E5647A  light red (links and headings)
-   #6FA8DC  chart blue (second series in charts only)
 */
 
 /* ---------- Page ---------- */
@@ -25,7 +23,7 @@
   font-family: Futura-Bold;
   src: url("fonts/Futura%20Extra%20Black%20font.ttf") format("truetype");
   font-weight: 700;
-  font-style: normal;
+  font-style: bold;
 }
 
 body {
@@ -131,7 +129,7 @@ pre code {
     padding: 0;
 }
 
-/* ---------- Cards ---------- */
+/* ---------- Project description cards ---------- */
 
 article {
     background-color: #1F1F26;
@@ -146,7 +144,7 @@ article small {
     margin-bottom: 10px;
 }
 
-/* Images */
+/* Project images */
 img {
     display: block;
     max-width: 100%;
@@ -154,7 +152,7 @@ img {
     margin: 12px 0;
 }
 
-/* ---------- Figures ---------- */
+/* ---------- Figures (home page) ---------- */
 
 figure {
     margin: 20px 0;
@@ -169,7 +167,7 @@ figcaption {
     font-size: 14px;
 }
 
-/* ---------- Dropdowns ---------- */
+/* ---------- Dropdowns: Education and Skills (home page) ---------- */
 
 details {
     background-color: #1F1F26;
@@ -189,7 +187,7 @@ summary:hover {
     color: #FFFFFF;
 }
 
-/* ---------- Project cards ---------- */
+/* ---------- Project cards (home page) ---------- */
 
 .project-card {
     display: grid;
@@ -226,7 +224,7 @@ summary:hover {
     }
 }
 
-/* ---------- Project page layouts ---------- */
+/* ---------- Everfade page ---------- */
 
 /* Quick facts row under the title */
 .stats {
